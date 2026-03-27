@@ -1,0 +1,712 @@
+/* ============================================================
+   Reset & Base
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:    #003399;
+  --yellow:  #ffcc00;
+  --green:   #006633;
+  --light:   #f4f6fb;
+  --white:   #ffffff;
+  --gray:    #6b7280;
+  --gray-lt: #e5e7eb;
+  --red:     #dc2626;
+  --radius:  12px;
+  --shadow:  0 2px 12px rgba(0,0,0,.1);
+  --trans:   .2s ease;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--light);
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+header {
+  background: linear-gradient(135deg, var(--blue) 0%, #0055cc 100%);
+  color: var(--white);
+  text-align: center;
+  padding: 2.5rem 1rem 2rem;
+}
+
+header h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); letter-spacing: -0.5px; }
+header p  { margin-top: .4rem; opacity: .85; font-size: 1rem; }
+
+/* ============================================================
+   Main Layout
+   ============================================================ */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ============================================================
+   Card
+   ============================================================ */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+.card h2 { font-size: 1.25rem; color: var(--blue); margin-bottom: 1rem; }
+.card h3 { font-size: 1rem; color: var(--blue); margin-bottom: .75rem; }
+
+/* ============================================================
+   Controls
+   ============================================================ */
+.controls {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  flex: 1 1 180px;
+}
+
+.control-group label {
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+select, input[type="number"] {
+  border: 2px solid var(--gray-lt);
+  border-radius: 8px;
+  padding: .55rem .75rem;
+  font-size: 1rem;
+  color: #1f2937;
+  background: var(--white);
+  transition: border-color var(--trans);
+  width: 100%;
+}
+
+select:focus, input[type="number"]:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+#btn-analisar {
+  background: var(--yellow);
+  color: var(--blue);
+  border: none;
+  border-radius: 8px;
+  padding: .65rem 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--trans), transform var(--trans);
+  align-self: flex-end;
+  white-space: nowrap;
+}
+
+#btn-analisar:hover  { background: #e6b800; transform: translateY(-1px); }
+#btn-analisar:active { transform: translateY(0); }
+
+/* ============================================================
+   Loader
+   ============================================================ */
+#loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.spinner {
+  width: 48px; height: 48px;
+  border: 5px solid var(--gray-lt);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#loader-text { color: var(--gray); font-size: .95rem; }
+
+/* ============================================================
+   Erro
+   ============================================================ */
+.erro {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: var(--red);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+
+/* ============================================================
+   Último Resultado
+   ============================================================ */
+#resultado-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  margin-bottom: 1rem;
+  font-size: .9rem;
+  color: var(--gray);
+}
+
+#resultado-info strong { color: #1f2937; }
+
+/* ============================================================
+   Dezenas (bolinhas)
+   ============================================================ */
+.dezenas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin: .75rem 0;
+}
+
+.bola {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: .95rem;
+  background: var(--blue);
+  color: var(--white);
+  box-shadow: 0 2px 6px rgba(0,51,153,.3);
+  transition: transform var(--trans);
+}
+
+.bola:hover { transform: scale(1.1); }
+
+.bola.quente  { background: #dc2626; }
+.bola.morno   { background: #d97706; }
+.bola.frio    { background: #2563eb; }
+.bola.gelado  { background: #6b7280; }
+
+.sugestao .bola {
+  width: 52px; height: 52px;
+  font-size: 1.1rem;
+  box-shadow: 0 3px 10px rgba(0,51,153,.35);
+}
+
+/* Trevo / Mês Sorte */
+.bola.trevo  { background: var(--green); }
+.bola.mes    { background: #7c3aed; }
+
+/* ============================================================
+   Resultado extra (prêmio)
+   ============================================================ */
+#resultado-premio {
+  margin-top: .75rem;
+  font-size: .9rem;
+  color: var(--gray);
+}
+
+#resultado-premio strong { color: var(--green); font-size: 1rem; }
+
+/* ============================================================
+   Estatísticas
+   ============================================================ */
+#estatisticas h2 {
+  font-size: 1.35rem;
+  color: var(--blue);
+  margin-bottom: 1rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ============================================================
+   Lista de números com barra
+   ============================================================ */
+.numeros-lista {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+
+.num-item {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+
+.num-item .num-label {
+  min-width: 38px;
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--white);
+  background: var(--blue);
+  border-radius: 6px;
+  padding: 2px 6px;
+  text-align: center;
+}
+
+.num-item .bar-wrap {
+  flex: 1;
+  background: var(--gray-lt);
+  border-radius: 99px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.num-item .bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--blue);
+  transition: width .6s ease;
+}
+
+.num-item .num-count {
+  min-width: 30px;
+  text-align: right;
+  font-size: .85rem;
+  color: var(--gray);
+}
+
+/* Feature 1: delay badge next to num-count */
+.num-item .delay-badge {
+  font-size: .75rem;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--white);
+  font-weight: 600;
+  min-width: 44px;
+  text-align: center;
+}
+
+/* Cores de temperatura nas barras */
+.numeros-lista.quente .bar-fill { background: #dc2626; }
+.numeros-lista.frio   .bar-fill { background: #6b7280; }
+
+/* ============================================================
+   Gráfico de frequência
+   ============================================================ */
+.chart-container {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: .5rem;
+}
+
+.chart-inner {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  min-height: 120px;
+  padding-bottom: 24px;
+  position: relative;
+}
+
+.chart-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 22px;
+  position: relative;
+}
+
+.chart-bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: var(--blue);
+  transition: height .5s ease, background .3s;
+  cursor: default;
+  min-height: 4px;
+}
+
+.chart-bar:hover { background: var(--yellow); }
+
+.chart-bar-label {
+  position: absolute;
+  bottom: -22px;
+  font-size: .65rem;
+  color: var(--gray);
+  white-space: nowrap;
+}
+
+.chart-bar-tip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: var(--white);
+  font-size: .75rem;
+  padding: 3px 7px;
+  border-radius: 5px;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .15s;
+  z-index: 10;
+}
+
+.chart-bar-wrap:hover .chart-bar-tip { opacity: 1; }
+
+/* ============================================================
+   Sugestão
+   ============================================================ */
+.sugestao-desc {
+  color: var(--gray);
+  font-size: .9rem;
+  margin-bottom: .5rem;
+}
+
+.section-desc {
+  color: var(--gray);
+  font-size: .9rem;
+  margin-bottom: 1rem;
+}
+
+/* Feature 2 & 3: suggestion option checkboxes */
+.sugestao-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  margin: .75rem 0;
+}
+
+.opcao-check {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .9rem;
+  color: #1f2937;
+  cursor: pointer;
+  user-select: none;
+}
+
+.opcao-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+/* Feature 2: parity comparison line */
+.sugestao-paridade {
+  font-size: .88rem;
+  color: var(--gray);
+  background: var(--light);
+  border-left: 3px solid var(--blue);
+  padding: .4rem .75rem;
+  border-radius: 0 6px 6px 0;
+  margin-bottom: .5rem;
+}
+
+/* Feature 3: consecutive badge */
+.consecutivos-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: #fef3c7;
+  border: 1px solid #fbbf24;
+  color: #92400e;
+  font-size: .82rem;
+  font-weight: 600;
+  padding: .3rem .7rem;
+  border-radius: 99px;
+  margin-bottom: .5rem;
+}
+
+.consecutivos-badge.zero {
+  background: #dcfce7;
+  border-color: #4ade80;
+  color: #166534;
+}
+
+#btn-nova-sugestao {
+  margin-top: .75rem;
+  background: var(--green);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: .55rem 1.5rem;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--trans), transform var(--trans);
+}
+
+#btn-nova-sugestao:hover  { background: #005528; transform: translateY(-1px); }
+#btn-nova-sugestao:active { transform: translateY(0); }
+
+.disclaimer {
+  margin-top: 1rem;
+  font-size: .8rem;
+  color: var(--gray);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   Feature 1 — Análise de Atraso
+   ============================================================ */
+.atraso-lista {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+.atraso-item {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.atraso-rank {
+  min-width: 24px;
+  font-size: .75rem;
+  color: var(--gray);
+  text-align: right;
+}
+
+.atraso-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: .9rem;
+  color: var(--white);
+  flex-shrink: 0;
+}
+
+.atraso-bar-wrap {
+  flex: 1;
+  background: var(--gray-lt);
+  border-radius: 99px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.atraso-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width .6s ease;
+}
+
+.atraso-valor {
+  min-width: 70px;
+  font-size: .82rem;
+  color: var(--gray);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Feature 2 — Paridade & Décadas
+   ============================================================ */
+.paridade-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.paridade-card {
+  background: var(--light);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.paridade-card h3 {
+  font-size: .9rem;
+  color: var(--blue);
+  margin-bottom: .75rem;
+}
+
+.paridade-row {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: .5rem;
+}
+
+.paridade-row-label {
+  min-width: 70px;
+  font-size: .82rem;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.paridade-row-bar-wrap {
+  flex: 1;
+  background: var(--gray-lt);
+  border-radius: 99px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.paridade-row-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width .6s ease;
+}
+
+.paridade-row-val {
+  min-width: 50px;
+  font-size: .82rem;
+  color: var(--gray);
+  text-align: right;
+}
+
+/* ============================================================
+   Feature 3 — Consecutivos
+   ============================================================ */
+.consecutivos-stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.consecutivos-big {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+}
+
+.consecutivos-desc {
+  font-size: .95rem;
+  color: var(--gray);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   Feature 4 — Pares Quentes/Frios
+   ============================================================ */
+.pares-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.pares-lista {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.par-item {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.par-rank {
+  min-width: 22px;
+  font-size: .75rem;
+  color: var(--gray);
+  text-align: right;
+}
+
+.par-bolas {
+  display: flex;
+  gap: 3px;
+}
+
+.par-bola {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: .8rem;
+  color: var(--white);
+  background: var(--blue);
+}
+
+.par-bola.frio-par { background: #6b7280; }
+
+.par-count {
+  font-size: .82rem;
+  color: var(--gray);
+  margin-left: .3rem;
+}
+
+/* ============================================================
+   Feature 5 — ROI Simulator
+   ============================================================ */
+.roi-table-wrap {
+  overflow-x: auto;
+}
+
+.roi-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+}
+
+.roi-table th {
+  background: var(--blue);
+  color: var(--white);
+  padding: .55rem .75rem;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.roi-table td {
+  padding: .5rem .75rem;
+  border-bottom: 1px solid var(--gray-lt);
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.roi-table tr:last-child td { border-bottom: none; }
+.roi-table tr:nth-child(even) td { background: var(--light); }
+
+.roi-positivo { color: var(--green); font-weight: 700; }
+.roi-negativo { color: var(--red); font-weight: 700; }
+
+.roi-faixas {
+  font-size: .78rem;
+  color: var(--gray);
+  line-height: 1.7;
+  white-space: normal;
+  min-width: 160px;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: .82rem;
+  color: var(--gray);
+  border-top: 1px solid var(--gray-lt);
+}
+
+/* ============================================================
+   Utility
+   ============================================================ */
+.hidden { display: none !important; }

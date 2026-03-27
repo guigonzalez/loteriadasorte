@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loteria da Sorte</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🍀 Loteria da Sorte</h1>
+    <p>Análise estatística dos resultados das loterias da Caixa</p>
+  </header>
+
+  <main>
+    <!-- Seleção de Loteria -->
+    <section class="controls">
+      <div class="control-group">
+        <label for="loteria-select">Escolha a Loteria</label>
+        <select id="loteria-select">
+          <option value="megasena">Mega-Sena</option>
+          <option value="lotofacil">Lotofácil</option>
+          <option value="quina">Quina</option>
+          <option value="lotomania">Lotomania</option>
+          <option value="duplasena">Dupla Sena</option>
+          <option value="diadesorte">Dia de Sorte</option>
+          <option value="supersete">Super Sete</option>
+          <option value="maismilionaria">+Milionária</option>
+          <option value="timemania">Timemania</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="concursos-input">Últimos concursos a analisar</label>
+        <input type="number" id="concursos-input" value="50" min="10" max="500" step="10" />
+      </div>
+      <button id="btn-analisar">Analisar</button>
+    </section>
+
+    <!-- Último Resultado -->
+    <section id="ultimo-resultado" class="card hidden">
+      <h2>Último Resultado</h2>
+      <div id="resultado-info"></div>
+      <div id="resultado-dezenas" class="dezenas"></div>
+      <div id="resultado-extras"></div>
+      <div id="resultado-premio"></div>
+    </section>
+
+    <!-- Loader -->
+    <div id="loader" class="hidden">
+      <div class="spinner"></div>
+      <p id="loader-text">Carregando resultados...</p>
+    </div>
+
+    <!-- Erros -->
+    <div id="erro" class="card erro hidden"></div>
+
+    <!-- Estatísticas -->
+    <section id="estatisticas" class="hidden">
+      <h2>Análise Estatística — <span id="stat-concursos-count"></span> concursos</h2>
+
+      <div class="stats-grid">
+        <div class="card">
+          <h3>Números Mais Sorteados</h3>
+          <div id="mais-sorteados" class="numeros-lista"></div>
+        </div>
+        <div class="card">
+          <h3>Números Menos Sorteados</h3>
+          <div id="menos-sorteados" class="numeros-lista"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Frequência de Todos os Números</h3>
+        <div id="chart-frequencia" class="chart-container"></div>
+      </div>
+    </section>
+
+    <!-- Sugestão -->
+    <section id="sugestao" class="card hidden">
+      <h2>Sugestão Estatística</h2>
+      <p class="sugestao-desc" id="sugestao-desc"></p>
+
+      <!-- Feature 2 & 3 checkboxes -->
+      <div class="sugestao-opcoes">
+        <label class="opcao-check">
+          <input type="checkbox" id="chk-balancear" />
+          Balancear Sugestão (paridade ±1 da média histórica)
+        </label>
+        <label class="opcao-check">
+          <input type="checkbox" id="chk-sem-consecutivos" />
+          Sem consecutivos
+        </label>
+      </div>
+
+      <!-- Feature 2: parity comparison line -->
+      <p id="sugestao-paridade" class="sugestao-paridade hidden"></p>
+
+      <!-- Feature 3: consecutive badge -->
+      <div id="sugestao-consecutivos-badge" class="consecutivos-badge hidden"></div>
+
+      <div id="sugestao-dezenas" class="dezenas sugestao"></div>
+      <button id="btn-nova-sugestao">Gerar Nova Sugestão</button>
+      <p class="disclaimer">⚠️ Esta sugestão é baseada apenas em frequência histórica. Loterias são jogos de azar — cada sorteio é independente. Jogue com responsabilidade.</p>
+    </section>
+
+    <!-- Feature 1: Análise de Atraso -->
+    <section id="atraso-section" class="card hidden">
+      <h2>Análise de Atraso</h2>
+      <p class="section-desc">Quantos concursos atrás cada número foi sorteado pela última vez. Vermelho = muito atrasado, verde = sorteado recentemente.</p>
+      <div id="atraso-lista" class="atraso-lista"></div>
+    </section>
+
+    <!-- Feature 2: Paridade & Décadas -->
+    <section id="paridade-section" class="card hidden">
+      <h2>Paridade &amp; Distribuição por Dezena</h2>
+      <div class="paridade-grid">
+        <div class="paridade-card">
+          <h3>Média histórica: Pares vs Ímpares</h3>
+          <div id="paridade-bars"></div>
+        </div>
+        <div class="paridade-card">
+          <h3>Média histórica por faixa de dezenas</h3>
+          <div id="decada-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 3: Consecutivos -->
+    <section id="consecutivos-section" class="card hidden">
+      <h2>Números Consecutivos</h2>
+      <div id="consecutivos-stat" class="consecutivos-stat"></div>
+    </section>
+
+    <!-- Feature 4: Pares Quentes/Frios -->
+    <section id="pares-section" class="card hidden">
+      <h2>Pares Quentes e Frios (Co-ocorrência)</h2>
+      <div class="pares-grid">
+        <div>
+          <h3>Top 10 Pares Mais Frequentes</h3>
+          <div id="pares-quentes" class="pares-lista"></div>
+        </div>
+        <div>
+          <h3>Top 10 Pares Menos Frequentes</h3>
+          <div id="pares-frios" class="pares-lista"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 5: Simulador de ROI -->
+    <section id="roi-section" class="card hidden">
+      <h2>Simulador de ROI Histórico</h2>
+      <p class="section-desc">Simulação de 3 estratégias jogadas em todos os concursos carregados (exceto o mais recente).</p>
+      <div id="roi-table-wrap" class="roi-table-wrap"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Dados via API pública da Caixa Econômica Federal. Sem garantia de disponibilidade.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
